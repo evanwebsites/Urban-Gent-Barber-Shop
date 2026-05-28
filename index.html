@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Urban Gent Barber Shop | Houston, TX | Premium Men's Grooming</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Barlow:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --dark: #121212;
+    --charcoal: #1e1e1e;
+    --gold: #755647;
+    --gold-light: #9a7060;
+    --gold-dark: #5a3d30;
+    --white: #ffffff;
+    --offwhite: #f8f6f2;
+    --warm: #faf8f4;
+    --muted: #777;
+    --text: #1a1a1a;
+    --border: rgba(0,0,0,0.08);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Barlow', sans-serif; background: var(--warm); color: var(--text); overflow-x: hidden; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    background: var(--black); height: 68px; padding: 0 2.5rem;
+    display: flex; align-items: center; justify-content: space-between;
+    border-bottom: 2px solid var(--gold);
+  }
+  .nav-logo { display: flex; align-items: center; gap: 0.75rem; }
+  .nav-logo-text { font-family: 'Playfair Display', serif; color: var(--gold-light); font-size: 1.15rem; line-height: 1.1; }
+  .nav-logo-sub { color: rgba(255,255,255,0.4); font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase; display: block; }
+  .nav-links { display: flex; gap: 2rem; list-style: none; align-items: center; }
+  .nav-links a { color: rgba(255,255,255,0.7); text-decoration: none; font-size: 0.8rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--gold-light); }
+  .nav-book { background: var(--gold) !important; color: var(--black) !important; padding: 0.5rem 1.25rem; border-radius: 1px; font-weight: 700 !important; }
+  .nav-book:hover { background: var(--gold-light) !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh; background: var(--black);
+    position: relative; display: flex; align-items: center; justify-content: center;
+    overflow: hidden; padding-top: 68px;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse at 20% 60%, rgba(201,168,76,0.15) 0%, transparent 55%),
+      radial-gradient(ellipse at 80% 20%, rgba(201,168,76,0.08) 0%, transparent 45%),
+      repeating-linear-gradient(45deg, transparent, transparent 60px, rgba(201,168,76,0.018) 60px, rgba(201,168,76,0.018) 61px);
+  }
+  .hero-wave { position: absolute; bottom: 0; left: 0; right: 0; }
+  .hero-wave svg { display: block; width: 100%; }
+  .hero-inner { position: relative; z-index: 3; text-align: center; padding: 4rem 1.5rem 7rem; animation: fadeUp 1s ease both; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    border: 1px solid rgba(201,168,76,0.4); color: var(--gold-light);
+    font-size: 0.72rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase;
+    padding: 0.4rem 1.2rem; margin-bottom: 1.5rem;
+  }
+  .hero-rating { color: var(--gold); font-size: 0.85rem; }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 8vw, 6rem);
+    color: var(--white); line-height: 1.0;
+    margin-bottom: 0.4rem;
+    text-shadow: 0 2px 20px rgba(0,0,0,0.5);
+  }
+  .hero-title em { color: var(--gold-light); font-style: italic; display: block; }
+  .hero-divider { width: 60px; height: 1px; background: var(--gold); margin: 1.25rem auto; }
+  .hero-subtitle { font-size: clamp(0.85rem, 1.8vw, 1rem); color: rgba(255,255,255,0.5); font-weight: 400; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 2.5rem; }
+  .hero-perks { display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap; margin-bottom: 2.5rem; }
+  .perk { display: flex; align-items: center; gap: 0.4rem; color: rgba(255,255,255,0.65); font-size: 0.82rem; font-weight: 500; }
+  .perk-icon { color: var(--gold); }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+  .btn-gold { background: var(--gold); color: var(--black); padding: 0.9rem 2.2rem; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; border: none; cursor: pointer; border-radius: 1px; text-decoration: none; display: inline-block; transition: all 0.2s; }
+  .btn-gold:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(201,168,76,0.3); }
+  .btn-outline { background: transparent; color: var(--white); padding: 0.9rem 2.2rem; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; border: 1px solid rgba(255,255,255,0.3); cursor: pointer; border-radius: 1px; text-decoration: none; display: inline-block; transition: all 0.2s; }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* STATS */
+  .stats-bar { background: var(--gold); padding: 1.5rem 2rem; display: flex; justify-content: center; }
+  .stats-inner { display: flex; gap: 4rem; flex-wrap: wrap; justify-content: center; align-items: center; }
+  .stat { text-align: center; }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--black); line-height: 1; }
+  .stat-label { font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(0,0,0,0.55); margin-top: 0.15rem; font-weight: 700; }
+  .stat-sep { width: 1px; height: 40px; background: rgba(0,0,0,0.15); }
+
+  /* SECTIONS */
+  section { padding: 6rem 2rem; }
+  .container { max-width: 1100px; margin: 0 auto; }
+  .section-label { font-size: 0.7rem; letter-spacing: 0.35em; text-transform: uppercase; color: var(--gold-dark); font-weight: 700; margin-bottom: 0.6rem; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 4vw, 3rem); color: var(--text); line-height: 1.1; margin-bottom: 1rem; }
+  .section-title em { color: var(--gold-dark); font-style: italic; }
+  .gold-line { width: 40px; height: 2px; background: var(--gold); margin-bottom: 1.5rem; }
+
+  /* ABOUT */
+  .about-section { background: var(--offwhite); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+  .about-text p { color: var(--muted); line-height: 1.85; margin-bottom: 1.1rem; font-size: 1rem; }
+  .about-card {
+    background: var(--black); padding: 3rem 2.5rem; position: relative;
+    border: 1px solid rgba(201,168,76,0.2);
+  }
+  .about-card::before { content: '"'; position: absolute; top: -20px; left: 24px; font-family: 'Playfair Display', serif; font-size: 8rem; color: var(--gold); line-height: 1; opacity: 0.15; }
+  .about-card-quote { color: rgba(255,255,255,0.8); font-style: italic; font-size: 1rem; line-height: 1.8; margin-bottom: 1.25rem; position: relative; z-index: 1; }
+  .about-card-author { color: var(--gold-light); font-weight: 600; font-size: 0.85rem; letter-spacing: 0.05em; }
+  .about-card-source { color: rgba(255,255,255,0.3); font-size: 0.75rem; margin-top: 0.2rem; }
+  .perks-list { margin-top: 1.5rem; display: flex; flex-direction: column; gap: 0.6rem; }
+  .perk-item { display: flex; align-items: center; gap: 0.75rem; color: var(--muted); font-size: 0.92rem; }
+  .perk-dot { width: 6px; height: 6px; background: var(--gold); border-radius: 50%; flex-shrink: 0; }
+
+  /* SERVICES */
+  .services-section { background: var(--black); }
+  .services-section .section-label { color: var(--gold); }
+  .services-section .section-title { color: var(--white); }
+  .services-note { background: rgba(201,168,76,0.08); border: 1px solid rgba(201,168,76,0.2); padding: 0.85rem 1.25rem; font-size: 0.82rem; color: rgba(255,255,255,0.5); margin-bottom: 2.5rem; line-height: 1.6; }
+  .services-note strong { color: var(--gold); }
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1px; background: rgba(201,168,76,0.1); border: 1px solid rgba(201,168,76,0.1); }
+  .service-cat-title {
+    grid-column: 1 / -1;
+    background: rgba(201,168,76,0.08);
+    padding: 0.75rem 1.5rem;
+    color: var(--gold-light);
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 0.3em; text-transform: uppercase;
+    border-top: 1px solid rgba(201,168,76,0.15);
+  }
+  .service-item {
+    background: rgba(255,255,255,0.03);
+    padding: 1.25rem 1.5rem;
+    display: flex; justify-content: space-between; align-items: flex-start;
+    transition: background 0.2s; gap: 1rem;
+  }
+  .service-item:hover { background: rgba(201,168,76,0.06); }
+  .service-name { color: rgba(255,255,255,0.88); font-weight: 500; font-size: 0.93rem; }
+  .service-desc { color: rgba(255,255,255,0.35); font-size: 0.78rem; margin-top: 0.2rem; line-height: 1.4; }
+  .service-price { color: var(--gold); font-weight: 700; font-size: 0.95rem; white-space: nowrap; }
+
+  /* REVIEWS */
+  .reviews-section { background: var(--offwhite); }
+  .reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+  .review-card { background: var(--white); padding: 2rem; border: 1px solid var(--border); position: relative; transition: transform 0.2s, box-shadow 0.2s; }
+  .review-card::before { content: '"'; position: absolute; top: 12px; right: 20px; font-family: 'Playfair Display', serif; font-size: 5rem; color: var(--gold); line-height: 1; opacity: 0.12; }
+  .review-card:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0,0,0,0.08); }
+  .stars { color: var(--gold); font-size: 0.9rem; margin-bottom: 1rem; letter-spacing: 2px; }
+  .review-text { color: var(--muted); font-size: 0.95rem; line-height: 1.8; font-style: italic; margin-bottom: 1.25rem; }
+  .review-author { color: var(--text); font-weight: 700; font-size: 0.88rem; }
+  .review-source { color: #aaa; font-size: 0.75rem; margin-top: 0.2rem; }
+  .rating-banner {
+    margin-top: 3.5rem; background: var(--black); padding: 2.5rem;
+    display: flex; gap: 3rem; flex-wrap: wrap; justify-content: center; align-items: center;
+  }
+  .rb-num { font-family: 'Playfair Display', serif; font-size: 3.5rem; color: var(--gold-light); line-height: 1; }
+  .rb-text { color: rgba(255,255,255,0.6); font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; margin-top: 0.2rem; }
+  .rb-stars { color: var(--gold); font-size: 1.1rem; letter-spacing: 3px; }
+  .rb-sep { width: 1px; height: 60px; background: rgba(255,255,255,0.1); }
+
+  /* HOURS */
+  .hours-section { background: var(--dark); }
+  .hours-section .section-label { color: var(--gold); }
+  .hours-section .section-title { color: var(--white); }
+  .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+  .hours-table { width: 100%; border-collapse: collapse; margin-top: 1.5rem; }
+  .hours-table tr { border-bottom: 1px solid rgba(255,255,255,0.05); }
+  .hours-table td { padding: 0.8rem 0; font-size: 0.93rem; }
+  .hours-table td:first-child { color: rgba(255,255,255,0.5); font-weight: 500; }
+  .hours-table td:last-child { text-align: right; color: var(--white); font-weight: 600; }
+  .hours-table .short td:last-child { color: var(--gold-light); }
+  .contact-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(201,168,76,0.15); padding: 2rem; margin-top: 1.5rem; }
+  .contact-row { display: flex; gap: 1rem; align-items: flex-start; margin-bottom: 1.1rem; font-size: 0.93rem; color: rgba(255,255,255,0.7); }
+  .contact-icon { color: var(--gold); flex-shrink: 0; width: 20px; }
+  .contact-row a { color: var(--gold-light); text-decoration: none; }
+  .contact-row a:hover { text-decoration: underline; }
+  .contact-label { color: rgba(255,255,255,0.3); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; display: block; margin-bottom: 0.15rem; }
+  .book-banner {
+    margin-top: 2rem; background: var(--gold); padding: 1.5rem 2rem;
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+  }
+  .book-banner-text { font-weight: 700; font-size: 0.95rem; color: var(--black); }
+  .book-banner-sub { font-size: 0.8rem; color: rgba(0,0,0,0.6); margin-top: 0.1rem; }
+
+  /* FOOTER */
+  footer { background: var(--black); border-top: 2px solid var(--gold); padding: 3.5rem 2rem 1.5rem; text-align: center; }
+  .footer-scissors { font-size: 2rem; margin-bottom: 0.75rem; display: block; }
+  .footer-name { font-family: 'Playfair Display', serif; color: var(--gold-light); font-size: 1.5rem; margin-bottom: 0.25rem; }
+  .footer-tag { color: rgba(255,255,255,0.25); font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 2rem; }
+  .footer-gold-line { width: 40px; height: 1px; background: var(--gold); margin: 0 auto 2rem; }
+  .footer-links { display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap; margin-bottom: 2rem; }
+  .footer-links a { color: rgba(255,255,255,0.35); font-size: 0.78rem; text-decoration: none; text-transform: uppercase; letter-spacing: 0.1em; }
+  .footer-links a:hover { color: var(--gold-light); }
+  .footer-copy { color: rgba(255,255,255,0.15); font-size: 0.72rem; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 1.5rem; line-height: 1.7; }
+
+  /* ANIMATIONS */
+  .fade-in { opacity: 0; transform: translateY(18px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .fade-in.visible { opacity: 1; transform: none; }
+
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .about-grid, .info-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .stats-inner { gap: 2rem; }
+    .stat-sep { display: none; }
+    section { padding: 4rem 1.25rem; }
+    .rating-banner { gap: 1.5rem; }
+    .rb-sep { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <svg width="44" height="44" viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="22" cy="22" r="21" fill="none" stroke="#c9a84c" stroke-width="2"/>
+      <circle cx="22" cy="22" r="17" fill="none" stroke="#c9a84c" stroke-width="1" stroke-dasharray="3,3"/>
+      <!-- Scissors left blade -->
+      <line x1="10" y1="10" x2="22" y2="22" stroke="#c9a84c" stroke-width="2" stroke-linecap="round"/>
+      <line x1="10" y1="16" x2="22" y2="22" stroke="#c9a84c" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="9" cy="13" r="3" fill="none" stroke="#c9a84c" stroke-width="1.5"/>
+      <!-- Scissors right blade -->
+      <line x1="34" y1="10" x2="22" y2="22" stroke="#c9a84c" stroke-width="2" stroke-linecap="round"/>
+      <line x1="34" y1="16" x2="22" y2="22" stroke="#c9a84c" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="35" cy="13" r="3" fill="none" stroke="#c9a84c" stroke-width="1.5"/>
+      <!-- UG Text -->
+      <text x="22" y="35" text-anchor="middle" font-family="Playfair Display, serif" font-size="10" font-weight="700" fill="#c9a84c" letter-spacing="2">UG</text>
+    </svg>
+    <div>
+      <div class="nav-logo-text">Urban Gent</div>
+      <span class="nav-logo-sub">Barber Shop · Houston</span>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#hours">Hours</a></li>
+    <li><a href="https://urbangentbarbershop.setmore.com/book" target="_blank" class="nav-book">Book Now</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div style="position:absolute;inset:0;opacity:0.15;z-index:1;">
+    <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <pattern id="barber-pattern" x="0" y="0" width="120" height="120" patternUnits="userSpaceOnUse">
+          <!-- Scissors -->
+          <g transform="translate(20,20)">
+            <line x1="0" y1="0" x2="15" y2="15" stroke="#c9a84c" stroke-width="2" stroke-linecap="round"/>
+            <line x1="0" y1="6" x2="15" y2="15" stroke="#c9a84c" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="-2" cy="3" r="4" fill="none" stroke="#c9a84c" stroke-width="1.5"/>
+            <line x1="30" y1="0" x2="15" y2="15" stroke="#c9a84c" stroke-width="2" stroke-linecap="round"/>
+            <line x1="30" y1="6" x2="15" y2="15" stroke="#c9a84c" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="32" cy="3" r="4" fill="none" stroke="#c9a84c" stroke-width="1.5"/>
+          </g>
+          <!-- Comb -->
+          <g transform="translate(70,10)">
+            <rect x="0" y="0" width="30" height="8" rx="2" fill="none" stroke="#c9a84c" stroke-width="1.5"/>
+            <line x1="4" y1="8" x2="4" y2="16" stroke="#c9a84c" stroke-width="1.5"/>
+            <line x1="8" y1="8" x2="8" y2="16" stroke="#c9a84c" stroke-width="1.5"/>
+            <line x1="12" y1="8" x2="12" y2="16" stroke="#c9a84c" stroke-width="1.5"/>
+            <line x1="16" y1="8" x2="16" y2="16" stroke="#c9a84c" stroke-width="1.5"/>
+            <line x1="20" y1="8" x2="20" y2="16" stroke="#c9a84c" stroke-width="1.5"/>
+            <line x1="24" y1="8" x2="24" y2="16" stroke="#c9a84c" stroke-width="1.5"/>
+          </g>
+          <!-- Razor -->
+          <g transform="translate(10,70)">
+            <rect x="0" y="0" width="40" height="10" rx="3" fill="none" stroke="#c9a84c" stroke-width="1.5"/>
+            <line x1="8" y1="0" x2="8" y2="10" stroke="#c9a84c" stroke-width="1"/>
+            <line x1="32" y1="0" x2="32" y2="10" stroke="#c9a84c" stroke-width="1"/>
+            <rect x="32" y="2" width="12" height="6" rx="1" fill="none" stroke="#c9a84c" stroke-width="1"/>
+          </g>
+          <!-- Barber Pole -->
+          <g transform="translate(80,65)">
+            <rect x="0" y="0" width="10" height="30" rx="5" fill="none" stroke="#c9a84c" stroke-width="1.5"/>
+            <line x1="0" y1="8" x2="10" y2="4" stroke="#c9a84c" stroke-width="1"/>
+            <line x1="0" y1="16" x2="10" y2="12" stroke="#c9a84c" stroke-width="1"/>
+            <line x1="0" y1="24" x2="10" y2="20" stroke="#c9a84c" stroke-width="1"/>
+          </g>
+          <!-- UG Badge small -->
+          <g transform="translate(48,48)">
+            <circle cx="12" cy="12" r="11" fill="none" stroke="#c9a84c" stroke-width="1"/>
+            <text x="12" y="16" text-anchor="middle" font-family="serif" font-size="8" font-weight="700" fill="#c9a84c">UG</text>
+          </g>
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#barber-pattern)"/>
+    </svg>
+  </div>
+  <div class="hero-inner">
+    <!-- UG Logo large in hero -->
+    <svg width="100" height="100" viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg" style="margin-bottom:1rem;">
+      <circle cx="22" cy="22" r="21" fill="none" stroke="#9a7060" stroke-width="1.5"/>
+      <circle cx="22" cy="22" r="17" fill="none" stroke="#9a7060" stroke-width="0.8" stroke-dasharray="3,3"/>
+      <line x1="10" y1="10" x2="22" y2="22" stroke="#9a7060" stroke-width="2" stroke-linecap="round"/>
+      <line x1="10" y1="16" x2="22" y2="22" stroke="#9a7060" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="9" cy="13" r="3" fill="none" stroke="#9a7060" stroke-width="1.5"/>
+      <line x1="34" y1="10" x2="22" y2="22" stroke="#9a7060" stroke-width="2" stroke-linecap="round"/>
+      <line x1="34" y1="16" x2="22" y2="22" stroke="#9a7060" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="35" cy="13" r="3" fill="none" stroke="#9a7060" stroke-width="1.5"/>
+      <text x="22" y="35" text-anchor="middle" font-family="Playfair Display, serif" font-size="10" font-weight="700" fill="#9a7060" letter-spacing="2">UG</text>
+    </svg>
+    <div class="hero-badge"><span class="hero-rating">★ 4.9</span> · 395 Reviews · Houston, TX</div>
+    <h1 class="hero-title">Urban Gent<em>Barber Shop</em></h1>
+    <div class="hero-divider"></div>
+    <p class="hero-subtitle">Premium Men's Grooming · 30+ Years Experience</p>
+    <div class="hero-perks">
+      <span class="perk"><span class="perk-icon">🥤</span> Free Drinks with Every Service</span>
+      <span class="perk"><span class="perk-icon">✂</span> Walk-Ins Welcome</span>
+      <span class="perk"><span class="perk-icon">📅</span> Online Booking Available</span>
+      <span class="perk"><span class="perk-icon">🪒</span> Straight Razor Shaves</span>
+    </div>
+    <div class="hero-btns">
+      <a href="https://urbangentbarbershop.setmore.com/book" target="_blank" class="btn-gold">📅 Book Appointment</a>
+      <a href="tel:2817368577" class="btn-outline">📞 (281) 736-8577</a>
+    </div>
+  </div>
+  <div class="hero-wave">
+    <svg viewBox="0 0 1440 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,40 C360,80 720,0 1080,40 C1260,60 1380,30 1440,40 L1440,80 L0,80 Z" fill="#faf8f4"/>
+    </svg>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat"><div class="stat-num">4.9★</div><div class="stat-label">Average Rating</div></div>
+    <div class="stat-sep"></div>
+    <div class="stat"><div class="stat-num">395</div><div class="stat-label">Google Reviews</div></div>
+    <div class="stat-sep"></div>
+    <div class="stat"><div class="stat-num">30+</div><div class="stat-label">Years Experience</div></div>
+    <div class="stat-sep"></div>
+    <div class="stat"><div class="stat-num">🥤</div><div class="stat-label">Free Drinks Included</div></div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about" class="about-section">
+  <div class="container">
+    <div class="about-grid">
+      <div class="fade-in">
+        <p class="section-label">About Us</p>
+        <h2 class="section-title">Houston's Premier <em>Gentleman's Cut</em></h2>
+        <div class="gold-line"></div>
+        <p>Urban Gent Barber Shop is Houston's destination for the discerning gentleman. Located in the heart of the city on South Voss Road, our shop has been delivering premium grooming experiences for over 30 years under the expert hands of Raj — one of Houston's most trusted barbers.</p>
+        <p>We specialize in precision haircuts, straight razor shaves, beard shaping, grey blending, and a full range of grooming services — all served with a complimentary drink. Because a great haircut deserves a great experience.</p>
+        <p>Walk-ins are always welcome, but appointments are available online for your convenience.</p>
+        <div class="perks-list">
+          <div class="perk-item"><div class="perk-dot"></div>Free drinks with every service</div>
+          <div class="perk-item"><div class="perk-dot"></div>Free neck shaves included</div>
+          <div class="perk-item"><div class="perk-dot"></div>Walk-ins welcome — appointments available online</div>
+          <div class="perk-item"><div class="perk-dot"></div>30+ years of barbering experience</div>
+          <div class="perk-item"><div class="perk-dot"></div>Straight razor shaves with hot towel</div>
+        </div>
+        <a href="https://urbangentbarbershop.setmore.com/book" target="_blank" class="btn-gold" style="margin-top:2rem; display:inline-block;">📅 Book Your Appointment</a>
+      </div>
+      <div class="about-card fade-in">
+        <p class="about-card-quote">"Raj is great! He is very focused on making sure you are heard. He wants to make sure you look your very best when you walk out of his shop! He's authentic, enthusiastic, and precise about his work. He also gives good insights on how to style your look moving forward."</p>
+        <div class="about-card-author">Verified Customer</div>
+        <div class="about-card-source">Google Review · 5 Stars</div>
+        <br>
+        <p class="about-card-quote">"Quality cut for a reasonable price. Took me a couple years of searching for good barbers in Houston before I finally found Raj. Always friendly, welcoming, and personable. Highly recommend!"</p>
+        <div class="about-card-author">Verified Customer</div>
+        <div class="about-card-source">Google Review · 5 Stars</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="services-section">
+  <div class="container">
+    <div class="fade-in">
+      <p class="section-label">What We Offer</p>
+      <h2 class="section-title" style="color:#fff;">Our <em style="color:var(--gold-light)">Services</em></h2>
+      <div class="gold-line"></div>
+      <div class="services-note">
+        <strong>🥤 Free drinks with every service.</strong> Prices sourced directly from urbangentllc.com
+      </div>
+    </div>
+    <div class="services-grid fade-in">
+
+      <div class="service-cat-title">✂ Haircuts & Styles</div>
+
+      <div class="service-item">
+        <div><div class="service-name">Gentleman's Cut</div></div>
+        <div class="service-price">$50</div>
+      </div>
+      <div class="service-item">
+        <div><div class="service-name">Fade Cut</div></div>
+        <div class="service-price">$50</div>
+      </div>
+      <div class="service-item">
+        <div><div class="service-name">Buzz Cut</div></div>
+        <div class="service-price">$40</div>
+      </div>
+      <div class="service-item">
+        <div><div class="service-name">Full Head Shave</div></div>
+        <div class="service-price">$55</div>
+      </div>
+      <div class="service-item">
+        <div><div class="service-name">Haircut & Beard Trim</div></div>
+        <div class="service-price">$60</div>
+      </div>
+
+      <div class="service-cat-title">🪒 Beard Services</div>
+
+      <div class="service-item">
+        <div><div class="service-name">Beard Trim</div></div>
+        <div class="service-price">$35</div>
+      </div>
+      <div class="service-item">
+        <div><div class="service-name">Beard Trim with Straight Razor</div></div>
+        <div class="service-price">$40</div>
+      </div>
+      <div class="service-item">
+        <div><div class="service-name">Full Beard Shave</div></div>
+        <div class="service-price">$50</div>
+      </div>
+
+      <div class="service-cat-title">🎨 Waxing & Skin</div>
+
+      <div class="service-item">
+        <div><div class="service-name">Eyebrow Wax</div></div>
+        <div class="service-price">$10</div>
+      </div>
+      <div class="service-item">
+        <div><div class="service-name">Ear, Eyebrow & Nose Wax</div></div>
+        <div class="service-price">$20</div>
+      </div>
+      <div class="service-item">
+        <div><div class="service-name">Face Wash</div></div>
+        <div class="service-price">$15</div>
+      </div>
+      <div class="service-item">
+        <div><div class="service-name">Men's Facial</div></div>
+        <div class="service-price">$45</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews" class="reviews-section">
+  <div class="container">
+    <div class="fade-in">
+      <p class="section-label">What Clients Say</p>
+      <h2 class="section-title">Real <em>Houston</em> Reviews</h2>
+      <div class="gold-line"></div>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card fade-in">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"Raj is very thorough and meticulous with his work. He does an excellent job and makes sure you are happy with the result."</p>
+        <div class="review-author">Rishabh D.</div>
+        <div class="review-source">Google · Verified Review</div>
+      </div>
+      <div class="review-card fade-in">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"Raj has been my man for a long time. Gives the best men's scissor cut in town. And he's a great guy."</p>
+        <div class="review-author">Sean R.</div>
+        <div class="review-source">Google · Verified Review</div>
+      </div>
+      <div class="review-card fade-in">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"Raj is great! He is very focused on making sure you are heard. He wants to make sure you look your very best when you walk out of his shop! He's authentic, enthusiastic, and precise about his work."</p>
+        <div class="review-author">Verified Customer</div>
+        <div class="review-source">LeadStal · Verified Review</div>
+      </div>
+      <div class="review-card fade-in">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"Quality cut for a reasonable price. Took me a couple years of searching for good barbers in Houston before I finally found Raj. Always friendly, welcoming, and personable. Highly recommend!"</p>
+        <div class="review-author">Verified Customer</div>
+        <div class="review-source">LeadStal · Verified Review</div>
+      </div>
+      <div class="review-card fade-in">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"Raj provided a superior barber experience. The atmosphere and conversation were great. Most importantly, my haircut was perfect. I highly suggest getting a haircut from Raj."</p>
+        <div class="review-author">Verified Customer</div>
+        <div class="review-source">Setmore · Verified Review</div>
+      </div>
+      <div class="review-card fade-in">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"Raj did an amazing job on the haircut the first time I came through. Always friendly, welcoming, and personable. He is very focused on making sure you look your very best when you walk out."</p>
+        <div class="review-author">Verified Customer</div>
+        <div class="review-source">LeadStal · Verified Review</div>
+      </div>
+    </div>
+    <div class="rating-banner fade-in">
+      <div style="text-align:center">
+        <div class="rb-num">4.9</div>
+        <div class="rb-stars">★★★★★</div>
+        <div class="rb-text">Average Rating</div>
+      </div>
+      <div class="rb-sep"></div>
+      <div style="text-align:center">
+        <div class="rb-num">395</div>
+        <div class="rb-text">Google Reviews</div>
+      </div>
+      <div class="rb-sep"></div>
+      <div style="text-align:center">
+        <div class="rb-num">30+</div>
+        <div class="rb-text">Years Experience</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOURS & CONTACT -->
+<section id="hours" class="hours-section">
+  <div class="container">
+    <div class="info-grid">
+      <div class="fade-in">
+        <p class="section-label">Hours of Operation</p>
+        <h2 class="section-title">When We're <em style="color:var(--gold-light)">Open</em></h2>
+        <div class="gold-line"></div>
+        <table class="hours-table">
+          <tr><td>Monday</td><td>9:00 AM – 7:00 PM</td></tr>
+          <tr><td>Tuesday</td><td>9:00 AM – 7:00 PM</td></tr>
+          <tr><td>Wednesday</td><td>9:00 AM – 7:00 PM</td></tr>
+          <tr><td>Thursday</td><td>9:00 AM – 7:00 PM</td></tr>
+          <tr><td>Friday</td><td>9:00 AM – 7:00 PM</td></tr>
+          <tr><td>Saturday</td><td>9:00 AM – 7:00 PM</td></tr>
+          <tr class="short"><td>Sunday</td><td>9:00 AM – 2:30 PM</td></tr>
+        </table>
+        <p style="color:rgba(255,255,255,0.3); font-size:0.8rem; margin-top:1rem;">Walk-ins welcome · Online booking available 24/7</p>
+      </div>
+      <div class="fade-in">
+        <p class="section-label">Find Us</p>
+        <h2 class="section-title">Visit <em style="color:var(--gold-light)">Us</em></h2>
+        <div class="gold-line"></div>
+        <div class="contact-card">
+          <div class="contact-row">
+            <span class="contact-icon">📍</span>
+            <div>
+              <span class="contact-label">Address</span>
+              1415 S Voss Rd, Suite 200, Loft 9<br>Houston, TX 77057
+            </div>
+          </div>
+          <div class="contact-row">
+            <span class="contact-icon">📞</span>
+            <div>
+              <span class="contact-label">Phone</span>
+              <a href="tel:2817368577">(281) 736-8577</a>
+            </div>
+          </div>
+          <div class="contact-row">
+            <span class="contact-icon">✉️</span>
+            <div>
+              <span class="contact-label">Email</span>
+              <a href="mailto:urbangentllc@gmail.com">urbangentllc@gmail.com</a>
+            </div>
+          </div>
+          <div class="contact-row">
+            <span class="contact-icon">🌐</span>
+            <div>
+              <span class="contact-label">Website</span>
+              <a href="https://urbangent1.com" target="_blank">urbangent1.com</a>
+            </div>
+          </div>
+        </div>
+        <div class="book-banner">
+          <div>
+            <div class="book-banner-text">Ready for your best cut?</div>
+            <div class="book-banner-sub">Book online — it's fast and free</div>
+          </div>
+          <a href="https://urbangentbarbershop.setmore.com/book" target="_blank" class="btn-gold">Book Now →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-scissors">✂</span>
+  <div class="footer-name">Urban Gent Barber Shop</div>
+  <div class="footer-tag">1415 S Voss Rd · Houston, TX 77057 · Est. 30+ Years</div>
+  <div class="footer-gold-line"></div>
+  <div class="footer-links">
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#hours">Hours</a>
+    <a href="tel:2817368577">Call</a>
+    <a href="https://urbangentbarbershop.setmore.com/book" target="_blank">Book Now</a>
+  </div>
+  <div class="footer-copy">
+    © 2026 Urban Gent Barber Shop · Houston, TX<br>
+    Prices and hours sourced directly from urbangentbarbershop.setmore.com
+  </div>
+</footer>
+
+<script>
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) setTimeout(() => e.target.classList.add('visible'), i * 80);
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
